@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الاجتماعيات | 2 ثانوي علوم تجريبية - الفصل الأول</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #2563eb;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.7; }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 1.8rem; font-weight: 900; margin-bottom: 0.5rem; }
+        header p { opacity: 0.9; font-size: 1rem; }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: -20px auto 20px;
+            padding: 0 15px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: var(--card);
+            border: 2px solid var(--secondary);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #000;
+        }
+
+        /* Container */
+        .container { max-width: 900px; margin: 0 auto; padding: 15px; }
+        .section { display: none; animation: fadeIn 0.4s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-right: 5px solid var(--secondary);
+        }
+        .card h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.3rem; }
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .answer-box {
+            display: none;
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-right: 4px solid var(--success);
+        }
+        .btn-toggle {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Quiz Styling */
+        .quiz-question {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .quiz-question h4 { margin-bottom: 12px; color: var(--primary); }
+        .option {
+            display: block;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option:hover { background: #e2e8f0; }
+        .option.correct { background: #d1fae5; border-color: var(--success); color: #065f46; font-weight: bold; }
+        .option.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+        
+        #quiz-result {
+            text-align: center;
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: none;
+            margin-top: 20px;
+        }
+        .submit-quiz {
+            width: 100%;
+            padding: 15px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        footer { text-align: center; padding: 20px; color: #64748b; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 بوابة الاجتماعيات التفاعلية</h1>
+    <p>السنة الثانية ثانوي - شعبة علوم تجريبية | التحضير لاختبارات الفصل الأول</p>
+</header>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="openTab('history')">🏛️ مواضيع التاريخ</button>
+    <button class="tab-btn" onclick="openTab('geo')">🌍 مواضيع الجغرافيا</button>
+    <button class="tab-btn" onclick="openTab('quiz')">🎯 اختبار تفاعلي (QCM)</button>
+</div>
+
+<div class="container">
+
+    <!-- قسم التاريخ -->
+    <div id="history" class="section active">
+        <div class="card">
+            <span class="badge">الموضوع المقترح 01 - التاريخ</span>
+            <h3>الحركة الاستعمارية الأوروبية: الدوافع والأساليب</h3>
+            <p><strong>الوضعية الإدماجية / السؤال المقالي:</strong> شهدت القارة الإفريقية والآسيوية خلال القرن 19 تكالباً استعمارياً أوروبياً شرساً، اتخذ ذرائع مختلفة لإخفاء أهدافه الحقيقية. <br><strong>المطلوب:</strong> اكتب مقالاً تاريخياً تبرز فيه: 1- الدوافع الحقيقية للاستعمار الأوروبي. 2- الأساليب المعتمدة لبسط سيطرته.</p>
+            <button class="btn-toggle" onclick="toggleAnswer('ans-h1')">👁️ إظهار الإجابة النموذجية</button>
+            <div id="ans-h1" class="answer-box">
+                <p><strong>مقدمة:</strong> تعد الحركة الاستعمارية ظاهرة توسعية قادتها الدول الأوروبية للسيطرة على شعوب إفريقيا وآسيا في القرن 19.</p>
+                <p><strong>1. الدوافع الحقيقية:</strong></p>
+                <ul>
+                    <li><strong>اقتصادية:</strong> البحث عن المواد الأولية (معادن، طاقة) والأسواق لتصريف فائض الإنتاج الصناعي.</li>
+                    <li><strong>استراتيجية وعسكرية:</strong> السيطرة على الممرات المائية والمواقع الحيوية لتأمين طرق التجارة.</li>
+                    <li><strong>بشرية ودينية:</strong> التخلص من الفائض السكاني الأوروبي، ونشر المسيحية (التبشير).</li>
+                </ul>
+                <p><strong>2. الأساليب المعتمدة:</strong></p>
+                <ul>
+                    <li><strong>مباشرة:</strong> الغزو العسكري، سياسة الأرض المحروقة، والاستيطان (مثل الجزائر).</li>
+                    <li><strong>غير مباشرة:</strong> المعاهدات، الحماية (تونس والمغرب)، الانتداب، والامتيازات الاقتصادية.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge">مصطلحات وشخصيات هامة - الفصل الأول</span>
+            <h3>أهم المفاهيم الواجب حفظها</h3>
+            <p>اضغط لمراجعة تعريف: <strong>الحركة الاستعمارية، الاستعمار الاستيطاني، الحماية، مؤتمر برلين (1884-1885).</strong></p>
+            <button class="btn-toggle" onclick="toggleAnswer('ans-h2')">👁️ عرض التعريفات</button>
+            <div id="ans-h2" class="answer-box">
+                <ul>
+                    <li><strong>الحركة الاستعمارية:</strong> حركة توسعية سياسية وعسكرية واقتصادية قامت بها الدول الأوروبية منذ القرن 15 واشتدت في القرن 19 للسيطرة على الشعوب الضعيفة.</li>
+                    <li><strong>الاستعمار الاستيطاني:</strong> أخطر أنواع الاستعمار، يقوم على إحلال شعب محل شعب آخر وطمس هويته (كالاستعمار الفرنسي للجزائر).</li>
+                    <li><strong>نظام الحماية:</strong> إدارة استعمارية غير مباشرة تحتفظ فيها الدولة المستعمَرة بحكومتها الشكلية بينما تسيطر الدولة المستعمِرة على الخارجية والدفاع والاقتصاد.</li>
+                    <li><strong>مؤتمر برلين (1884-1885):</strong> مؤتمر دولي عقد بألمانيا لتنظيم وتقاسم مناطق النفوذ الاستعماري في القارة الإفريقية بين القوى الأوروبية.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم الجغرافيا -->
+    <div id="geo" class="section">
+        <div class="card">
+            <span class="badge">الموضوع المقترح 01 - الجغرافيا</span>
+            <h3>الموقع الجغرافي للجزائر وأهميته الإقليمية والقارية</h3>
+            <p><strong>السؤال:</strong> تحتل الجزائر موقعاً استراتيجياً جعلها همزة وصل بين ثلاث قارات. وضح الأهمية الاستراتيجية والاقتصادية لموقع الجزائر إقليمياً ودولياً.</p>
+            <button class="btn-toggle" onclick="toggleAnswer('ans-g1')">👁️ إظهار الإجابة النموذجية</button>
+            <div id="ans-g1" class="answer-box">
+                <p><strong>1. الأهمية الإقليمية:</strong></p>
+                <ul>
+                    <li>تتوسط بلدان المغرب العربي وتعد أكبر دولة مساحة في إفريقيا والوطن العربي (2,381,741 كلم²).</li>
+                    <li>تملك شريطاً ساحلياً يمتد على 1622 كلم يطل على البحر الأبيض المتوسط.</li>
+                </ul>
+                <p><strong>2. الأهمية القارية والدولية:</strong></p>
+                <ul>
+                    <li>بوابة إفريقيا نحو أوروبا، ونقطة عبور نحو دول الساحل الإفريقي (طريق الوحدة الإفريقية).</li>
+                    <li>قربها من الأسواق الأوروبية يسهل تصدير المحروقات (الغاز والنفط) والمنتجات.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge">الموضوع المقترح 02 - الجغرافيا</span>
+            <h3>التباين الإقليمي في الجزائر (التضاريس والمناخ)</h3>
+            <p><strong>السؤال:</strong> قارن بين الإقليم الشمالي (التلي) والإقليم الجنوبي (الصحراوي) من حيث التضاريس والمناخ والغطاء النباتي.</p>
+            <button class="btn-toggle" onclick="toggleAnswer('ans-g2')">👁️ إظهار الإجابة النموذجية</button>
+            <div id="ans-g2" class="answer-box">
+                <ul>
+                    <li><strong>الإقليم الشمالي (16% من المساحة):</strong> يضم السهول الساحلية وسلسلتي الأطلس التلي والصحراوي، يسوده مناخ البحر الأبيض المتوسط (معتدل ممطر شتاءً وحار جاف صيفاً)، وغطاء نباتي كثيف (غابات البلوط والصنوبر).</li>
+                    <li><strong>الإقليم الجنوبي (84% من المساحة):</strong> يغلب عليه الطابع الصحراوي (العروق، الرق، الحمادات، جبال الهقار)، يسوده المناخ الصحراوي الحار والجاف مع ندرة الأمطار، ونباتات شوكية متكيفة مع الجفاف.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم الاختبار التفاعلي -->
+    <div id="quiz" class="section">
+        <div id="quiz-container"></div>
+        <button class="submit-quiz" onclick="checkQuiz()">✅ تصحيح الاختبار وإظهار النتيجة</button>
+        <div id="quiz-result"></div>
+    </div>
+
+</div>
+
+<footer>
+    تم التصميم للمراجعة الدراسية - سنة ثانية ثانوي علوم تجريبية © 2026
+</footer>
+
+<script>
+    // التنقل بين الأقسام
+    function openTab(tabName) {
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    // إظهار وإخفاء الإجابات
+    function toggleAnswer(id) {
+        const box = document.getElementById(id);
+        box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // أسئلة الاختبار التفاعلي
+    const questions = [
+        {
+            q: "1. متى انعقد مؤتمر برلين الأول لتقاسم مناطق النفوذ في إفريقيا؟",
+            options: ["1830 - 1831", "1884 - 1885", "1914 - 1918"],
+            answer: 1
+        },
+        {
+            q: "2. أي من الدول التالية خضعت لنظام (الحماية) الفرنسي؟",
+            options: ["الجزائر", "تونس والمغرب", "ليبيا"],
+            answer: 1
+        },
+        {
+            q: "3. كم تبلغ نسبة مساحة الإقليم الجنوبي (الصحراوي) من المساحة الإجمالية للجزائر؟",
+            options: ["16%", "50%", "84%"],
+            answer: 2
+        },
+        {
+            q: "4. ما هو أعلى قمة جبلية في الجزائر وأين تقع؟",
+            options: ["تاهات أتاكور في الهقار", "لالة خديجة في جرجرة", "شيليا في الأوراس"],
+            answer: 0
+        },
+        {
+            q: "5. يُقصد بسياسة (فرنسة المحيط):",
+            options: ["تطوير الزراعة في الجزائر", "تغيير أسماء المدن والشوارع وطمس الهوية الوطنية", "منح الجنسية الفرنسية للجزائريين"],
+            answer: 1
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+    let userAnswers = {};
+
+    function renderQuiz() {
+        quizContainer.innerHTML = '';
+        questions.forEach((item, index) => {
+            let optionsHTML = '';
+            item.options.forEach((opt, optIndex) => {
+                optionsHTML += `<div class="option" id="q${index}_opt${optIndex}" onclick="selectOption(${index}, ${optIndex})">${opt}</div>`;
+            });
+            quizContainer.innerHTML += `
+                <div class="quiz-question">
+                    <h4>${item.q}</h4>
+                    ${optionsHTML}
+                </div>
+            `;
+        });
+    }
+
+    function selectOption(qIndex, optIndex) {
+        userAnswers[qIndex] = optIndex;
+        for (let i = 0; i < questions[qIndex].options.length; i++) {
+            const el = document.getElementById(`q${qIndex}_opt${i}`);
+            el.style.border = "1px solid #cbd5e1";
+            el.style.background = "#f8fafc";
+        }
+        const selected = document.getElementById(`q${qIndex}_opt${optIndex}`);
+        selected.style.border = "2px solid #2563eb";
+        selected.style.background = "#dbeafe";
+    }
+
+    function checkQuiz() {
+        let score = 0;
+        questions.forEach((item, index) => {
+            const correctIdx = item.answer;
+            const userIdx = userAnswers[index];
+            
+            document.getElementById(`q${index}_opt${correctIdx}`).classList.add('correct');
+            if (userIdx !== undefined) {
+                if (userIdx === correctIdx) {
+                    score++;
+                } else {
+                    document.getElementById(`q${index}_opt${userIdx}`).classList.add('wrong');
+                }
+            }
+        });
+        const resultDiv = document.getElementById('quiz-result');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `نتيجتك هي: ${score} من ${questions.length} 🎉`;
+    }
+
+    renderQuiz();
+</script>
+
+</body>
+</html>
